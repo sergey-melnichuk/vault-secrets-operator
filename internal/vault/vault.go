@@ -205,6 +205,7 @@ func CreateClient(vaultKubernetesRole string) (*Client, error) {
 		var requestToken RequestToken
 		if batchToken && vaultTokenPath != "" {
 			requestToken = func(c *Client) error {
+				//nolint:gosec
 				t, err := os.ReadFile(vaultTokenPath)
 				if err != nil {
 					return err
